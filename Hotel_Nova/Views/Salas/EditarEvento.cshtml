@@ -1,0 +1,117 @@
+﻿@model Hotel_Nova.Models.Evento
+
+<div class="room-selection">
+<h2>Editar Evento</h2>
+<p class ="subheading">Modifica Los datos Del Evento y Guarda Los Cambios</p>
+
+
+    <div class="form-image-container">
+
+    <div class="section1">
+        <form asp-action="EditarEvento" method="post" id="EditarEvento">
+        <input type="hidden" asp-for="IdEvento" />
+    <div>
+        <label>Nombre Del Evento</label>
+        <input asp-for="NombreEvento" class="form-control" required />
+        <span asp-validation-for="NombreEvento" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Categoría</label>
+        <select name="IdCategoria" class="form-control" required>
+            <option value="1" selected="@(Model.IdCategoria == 1 ? "selected" : null)">Social</option>
+            <option value="2" selected="@(Model.IdCategoria == 2 ? "selected" : null)">Corporativo</option>
+        </select>
+        <span asp-validation-for="IdCategoria" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="FechaInicio">Fecha Y Hora De Inicio</label>
+        <input asp-for="FechaInicio" type="datetime-local" class="form-control" required
+         value="@(Model.FechaInicio.HasValue ? Model.FechaInicio.Value.ToString("yyyy-MM-ddTHH:mm") : "")
+        <span asp-validation-for="FechaInicio" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="FechaFin">Fecha Y Hora De Fin</label>
+        <input asp-for="FechaFin" type="datetime-local" class="form-control" required
+         value="@(Model.FechaFin.HasValue ? Model.FechaFin.Value.ToString("yyyy-MM-ddTHH:mm") : "")
+        <span asp-validation-for="FechaFin" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a asp-action="Listar_Eliminar" class="btn btn-secondary"><button type="button" class="cancelar">Cancelar</button></a>
+</form>
+</div>
+
+       <!-- Imagen de la sala -->
+        <div class="section2 slider-container">
+            <img src="/img/boda1.jpg" class="slider-img active" alt="Sala 1">
+            <img src="/img/corporativo.jpg" class="slider-img" alt="Sala 2">
+            <img src="/img/hotel2.jpg" class="slider-img" alt="Sala 3">
+            <img src="/img/hotel1.jpg" class="slider-img" alt="Sala 4">
+            <img src="/img/boda5.jpg" class="slider-img" alt="Sala 5">
+        </div>
+
+</div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Mostrar mensajes de éxito y error (tu código ya existente)
+        const mensaje = '@TempData["Mensaje"]';
+        const error = '@TempData["Error"]';
+
+        if (mensaje) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: mensaje,
+                timer: 3000,
+                showConfirmButton: false
+            });
+        }
+
+        if (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error,
+                timer: 4000,
+                showConfirmButton: true
+            });
+        }
+
+        // Confirmación antes de enviar el formulario
+        document.getElementById('EditarEvento').addEventListener('submit', function (e) {
+            e.preventDefault(); // Evita el envío inmediato
+
+            Swal.fire({
+                icon: 'warning',
+                title: '¡Atencion!',
+                text: '¿Estás Seguro Que Deseas Actualizar El Evento?',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, Actualizar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si confirma, envía el formulario
+                    e.target.submit();
+                }
+                // Si cancela, no hace nada
+            });
+        });
+    </script>
+
+    <script>
+        const images = document.querySelectorAll('.slider-img');
+        let index = 0;
+
+        setInterval(() => {
+            images[index].classList.remove('active');
+            index = (index + 1) % images.length;
+            images[index].classList.add('active');
+        }, 4000); // cambia cada 3 segundos
+    </script>
+}

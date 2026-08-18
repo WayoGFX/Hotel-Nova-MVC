@@ -1,0 +1,69 @@
+﻿@*{
+    ViewData["Title"] = "Home Page";
+}
+*@
+
+<section class="ini-hero">
+    <div class="ini-hero-slider">
+        <img src="/img/hotel/hotel3.jpg" alt="Hotel NOVA" class="ini-hero-image active" />
+        <img src="/img/hotel/hotel6.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/habitaciones/habitacion6.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/eventos/evento14.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/habitaciones/habitacion1.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/eventos/evento19.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/eventos/evento22.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <img src="/img/eventos/evento24.jpg" alt="Hotel NOVA" class="ini-hero-image" />
+        <div class="ini-hero-text animate__animated animate__slideInRight">Lujo, confort y momentos inolvidables.</div>
+    </div>
+
+</section>
+
+
+<section class="ini-bienvenida">
+    <h1 class="ini-bienvenida-titulo animate__animated animate__fadeInDown">Bienvenido a NOVA</h1>
+    <p class="ini-bienvenida-texto">
+        Habitaciones y salas de lujo para que puedas sentirte como en un sueño.<br>
+        Una joya de lujo creando ambientes acogedores y únicos que haga que los huéspedes se sientan especiales creando momentos inolvidables.
+    </p>
+</section>
+
+<div class="seccionnova">
+    <section class="ini-bloque">
+        <a asp-controller="Salas" asp-action="Index" class="ini-btn-negro">Reservar sala</a>
+        <div class="ini-grid-2x2">
+            <img src="/img/eventos/evento13.jpg" class="ini-galeria-img" alt="Sala 1" />
+            <img src="/img/eventos/evento23.jpg" class="ini-galeria-img" alt="Sala 3" />
+            <img src="/img/eventos/evento25.jpg" class="ini-galeria-img" alt="Sala 4" />
+            <img src="/img/eventos/evento4.jpg" class="ini-galeria-img" alt="Sala 4" />
+        </div>
+    </section>
+
+    <section class="ini-bloque">
+        <a href="/ReservarHabitacion" class="ini-btn-negro">Reservar habitación</a>
+        <div class="ini-grid-2x2">
+            <img src="/img/habitaciones/habitacion6.jpg" class="ini-galeria-img" alt="Habitación 1" />
+            <img src="/img/habitaciones/habitacion4.jpg" class="ini-galeria-img" alt="Habitación 2" />
+            <img src="/img/habitaciones/habitacion7.jpg" class="ini-galeria-img" alt="Habitación 3" />
+            <img src="/img/habitaciones/habitacion5.jpg" class="ini-galeria-img" alt="Habitación 4" />
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        const images = document.querySelectorAll('.ini-hero-image');
+        let index = 0;
+
+        setInterval(() => {
+            images[index].classList.remove('active');
+            index = (index + 1) % images.length;
+            images[index].classList.add('active');
+        }, 5000); // cada 5 segundos
+    </script>
+
+
+}
+
+
+
+

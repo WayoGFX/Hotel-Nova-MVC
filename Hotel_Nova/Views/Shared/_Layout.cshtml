@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hotel_Nova</title>
+    <!--link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /!-->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Hotel_Nova.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" asp-append-version="true" />
+    <link />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="/img/logoHotel.png" alt="logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a asp-area="" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="Index">Habitaciones</a></li>
+                <li><a asp-area="" asp-controller="Salas" asp-action="Index">Eventos</a></li>
+                <li><a asp-area="" asp-controller="SalasEvento" asp-action="Index">Información De Salas</a></li>
+                <li><a asp-area="" asp-controller="Salas" asp-action="Listar_Eliminar">Mis Eventos</a></li>
+                <li><a asp-area="" asp-controller="Usuarios" asp-action="Index"><img src="/img/user2.jpg" alt="user"></a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-div">
+                <div class="logo">
+                    <img src="/img/logoHotelB.png" alt="logo">
+                </div>
+                <div class="footer-social">
+                    <button>Facebook</button>
+                    <button>Instagram</button>
+                    <button>Youtube</button>
+                    <button>Twitter</button>
+                </div>
+            </div>
+            <div class="footer-msg">
+                <p>Donde el lujo se encuentra con la serenidad.<br>Cada instante, un recuerdo preciado.<br>Su experiencia, nuestra mayor distinción.</p>
+                <button class="info-btn">Más información</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <a asp-area ="" asp-controller="Home" asp-action="Privacy">Términos y Condiciones</a>
+            <p>Copyright 2025 - Todos los derechos reservados</p>
+            <a asp-area ="" asp-controller="Home" asp-action="Privacy">Política de Cookies</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

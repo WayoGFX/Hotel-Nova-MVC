@@ -1,0 +1,153 @@
+﻿
+@model List<Hotel_Nova.Models.VistaEvento>
+
+
+<div class="room-selection">
+    <form id="formEliminar" method="post" asp-action="EliminarEvento">
+        <h2>Eventos Disponibles</h2>
+        <p class="subheading">Todos Los Eventos Registrados Apareceran Aqui</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Sala</th>
+                    <th>Categoria</th>
+                    <th>Usuario</th>
+                    <th>Asistentes</th>
+                    <th>Configuración</th>
+                    <th>Fecha Inicio</th>
+                    <th>Fecha Fin</th>
+                    <th>Precio</th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            @foreach (var evento in Model)
+            {
+                Console.WriteLine("Nombre del evento: " + evento.NombreEvento);
+                Console.WriteLine("Id de la sala: " + evento.NombreSala);
+                Console.WriteLine("Id de usuario: " + evento.Nombre);
+                Console.WriteLine("Cantidad de los asistentes: " + evento.CantidadAsistentes);
+                Console.WriteLine("Configuracion de la sala: " + evento.ConfiguracionSala);
+                Console.WriteLine("Fecha de inicio: " + evento.FechaInicio);
+                Console.WriteLine("Fecha final: " + evento.FechaFin);
+                Console.WriteLine("Precio: " + evento.Precio);
+                <tr>
+                    <td>@evento.NombreEvento</td>
+                    <td>@evento.NombreSala</td>
+                    <td>@evento.NombreCategoria</td>
+                    <td>@evento.Nombre</td>
+                    <td>@evento.CantidadAsistentes</td>
+                    <td>@evento.ConfiguracionSala</td>
+                    <td>@(evento.FechaInicio.ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td>@(evento.FechaFin.ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td>$@evento.Precio</td>
+                    <td>
+                        <a asp-action="EditarEvento" asp-route-id="@evento.IdEvento" class="btn btn-primary"><button type="button">Editar</button></a>
+                    </td>
+                    <td>
+                        <input type="checkbox" name="idEvento" value="@evento.IdEvento" class="chkEliminar" />
+                    </td>
+                </tr>
+            }
+        </table>
+
+        <div style="text-align:center">
+        <p id="contadorSeleccionados" style="font-style:italic">Eventos Seleccionados: 0</p><br/>    
+
+        <div style="margin-top: 10px;">
+                <button type="submit">Eliminar Seleccionados</button>&nbsp;&nbsp;&nbsp;
+            <button type="button" id="btnCancelar">Cancelar Selección</button>
+        </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Actualizar contador de eventos seleccionados
+        function actualizarContador() {
+            const count = document.querySelectorAll('.chkEliminar:checked').length;
+            document.getElementById('contadorSeleccionados').textContent = `Eventos Seleccionados: ${count}`;
+        }
+
+        // Al cargar la página, inicializar contador
+        window.onload = function () {
+            actualizarContador();
+
+            // Mostrar mensajes desde TempData con SweetAlert2
+            const mensaje = '@TempData["Mensaje"]';
+            const error = '@TempData["Error"]';
+
+            if (mensaje) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: mensaje,
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+            }
+
+            if (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error,
+                    timer: 4000,
+                    showConfirmButton: true
+                });
+            }
+        };
+
+        // Actualizar contador cuando cambie cualquier checkbox
+        document.querySelectorAll('.chkEliminar').forEach(function (chk) {
+            chk.addEventListener('change', actualizarContador);
+        });
+
+        // Botón cancelar: desmarca todos los checkboxes pero no los oculta
+        document.getElementById('btnCancelar').addEventListener('click', function () {
+            document.querySelectorAll('.chkEliminar').forEach(chk => {
+                chk.checked = false;
+            });
+            actualizarContador();
+        });
+
+        // Confirmar eliminación con modal SweetAlert2 al enviar formulario
+        document.getElementById('formEliminar').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const checkedBoxes = document.querySelectorAll('.chkEliminar:checked');
+            if (checkedBoxes.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '¡Atención!',
+                    text: 'Debes Seleccionar Al Menos Un Evento Para Eliminar.',
+                    confirmButtonText: 'Aceptar'
+                });
+                return;
+            }
+
+            Swal.fire({
+                icon: 'warning',
+                title: '¡Atención!',
+                text: '¿Estas Realmente Seguro Que Deseas Eliminar?',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, Eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    e.target.submit();
+                }
+            });
+        });
+    </script>
+}
+
+
+
+

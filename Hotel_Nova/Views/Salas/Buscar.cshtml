@@ -1,0 +1,62 @@
+﻿@{
+    var nombreEvento = ViewBag.NombreEvento as string ?? "";
+    var categoria = ViewBag.Categoria as string ?? "";
+    var configuracionSala = ViewBag.ConfiguracionSala as string ?? "";
+    var cantidadAsistentes = ViewBag.CantidadAsistentes?.ToString() ?? "";
+    var fechaInicio = ViewBag.FechaInicio as string ?? "";
+    var fechaFin = ViewBag.FechaFin as string ?? "";
+}
+
+
+
+  <!-- Título principal (fuera del formulario) -->
+<div class="header-text">
+    <h2>Reserva De Eventos</h2>
+    <p class="subheading">Complete El Formulario</p>
+</div>
+
+<!-- Contenedor principal de formulario e imagen -->
+<div class="form-image-container">
+
+    <!-- Sección del formulario -->
+    <div class="section1">
+        <form asp-action="BuscarResultados" >
+            <label>Nombre Del Evento:</label>
+            <input type="text" name="nombreEvento" value="@ViewBag.NombreEvento" required placeholder="Ej. Boda Diana & Paul" />
+
+            <label>Categoría:</label>
+            <select name="categoria" required>
+                <option value="1" selected="@(categoria == "1" ? "selected" : null)">Social</option>
+                <option value="2" selected="@(categoria == "2" ? "selected" : null)">Corporativo</option>
+            </select>
+
+            <label>Configuración De Sala:</label>
+            <select name="configuracionSala" required>
+                <option value="Teatro" selected="@(configuracionSala == "Teatro" ? "selected" : null)">Teatro</option>
+                <option value="Recepcion" selected="@(configuracionSala == "Recepcion" ? "selected" : null)">Recepción</option>
+                <option value="Banquete" selected="@(configuracionSala == "Banquete" ? "selected" : null)">Banquete</option>
+                <option value="SalonDeClases" selected="@(configuracionSala == "SalonDeClases" ? "selected" : null)">Salón de Clases</option>
+                <option value="FormaU" selected="@(configuracionSala == "FormaU" ? "selected" : null)">Forma U</option>
+                <option value="Cuadrado" selected="@(configuracionSala == "Cuadrado" ? "selected" : null)">Cuadrado</option>
+            </select>
+
+            <label>Cantidad Asistentes:</label>
+            <input type="number" name="cantidadAsistentes" value="@ViewBag.cantidadAsistentes" required min="1" placeholder="Ej. 200" />
+
+            <label>Fecha y Hora De Inicio:</label>
+            <input type="datetime-local" name="fechaInicio" value="@ViewBag.fechaInicio" required />
+
+            <label>Fecha y hora De Fin:</label>
+            <input type="datetime-local" name="fechaFin" value="@ViewBag.fechaFin" required />
+
+            <button type="submit">Consultar Salas</button>
+        </form>
+    </div>
+
+    <!-- Imagen de la sala -->
+    <div class="section2">
+        <img src="https://images.trvl-media.com/lodging/16000000/15060000/15054600/15054599/b2cee826.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill" alt="Sala Centroamérica" />
+    </div>
+
+</div>
+

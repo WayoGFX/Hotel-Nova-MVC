@@ -1,0 +1,99 @@
+﻿<!-- Muestra de salas -->
+
+@model List<SalaDisponible>
+
+
+<div class="room-selection">
+    <form asp-action="ConfirmarReserva" method="post" id="reservationForm">
+        <h2>Salas Disponibles</h2>
+        <p class="subheading">Seleccione Su Sala</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Selección</th>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Espacio</th>
+                    <th>Precio Por Hora</th>
+                    <th>Precio Total</th>
+                    <th>Capacidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var sala in Model)
+                    {
+                        <tr>
+                            <td>
+                                <input type="radio" name="idSala" value="@sala.IdSala" />
+                                <input type="hidden" name="precio" value="@sala.Precio" />
+                            </td>
+                            <td>@sala.IdSala</td>
+                            <td>@sala.NombreSala</td>
+                            <td>@sala.Espacio pies²</td>
+                            <td>$@sala.PrecioHora</td>
+                            <td class="precio">$@sala.Precio</td>
+                            <td>@sala.Capacidad</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">No Hay Salas Disponibles.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="action-buttons">
+            <button type="submit" id="confirmButton">Confirmar Reserva</button>
+            <a asp-area="" asp-controller="Salas" asp-action="Index">
+                <button type="button" class="cancelar">Cancelar</button>
+            </a>
+        </div>
+
+        <div class="form-footer-message">
+            Al Confirmar Se Inicia Su Proceso De Facturación
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // Evita el envío inmediato
+
+            // Verificar si se ha seleccionado una sala
+            const selectedSala = document.querySelector('input[name="idSala"]:checked');
+            if (!selectedSala) {
+                Swal.fire({
+                    icon: 'error',
+                    title: '¡Atención!',
+                    text: 'Debes seleccionar una sala antes de continuar.',
+                    confirmButtonText: 'Aceptar'
+                });
+                return; // Salir si no hay selección
+            }
+
+            // Confirmación antes de enviar el formulario
+            Swal.fire({
+                icon: 'warning',
+                title: '¡Atención!',
+                text: '¿Estás seguro que deseas confirmar la reserva?',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, Confirmar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si confirma, envía el formulario
+                    e.target.submit();
+                }
+                // Si cancela, no hace nada
+            });
+        });
+    </script>
+}

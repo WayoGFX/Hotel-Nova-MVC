@@ -1,0 +1,77 @@
+﻿@model Hotel_Nova.Models.Sala
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<!-- Título principal (fuera del formulario) -->
+<div class="header-text">
+    <h2>Crear Sala</h2>
+    <p class="subheading">Complete El Formulario</p>
+</div>
+
+<!-- Contenedor principal de formulario e imagen -->
+<div class="form-image-container">
+
+    <!-- Sección del formulario -->
+    <div class="section1">
+        <form asp-action="Create">
+            <label>Nombre de la Sala:</label>
+            <input asp-for="NombreSala" class="form-control" required placeholder="Ej. Sala de Conferencias" />
+
+            <label>Espacio:</label>
+            <input asp-for="Espacio" class="form-control" type="number" required placeholder="Ej. 100" />
+
+            <label>Precio Por Hora:</label>
+            <input asp-for="PrecioHora" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Teatro:</label>
+            <input asp-for="Teatro" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Recepción:</label>
+            <input asp-for="Recepcion" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Banquete:</label>
+            <input asp-for="Banquete" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Salón De Clases:</label>
+            <input asp-for="SalonDeClases" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Forma U:</label>
+            <input asp-for="FormaU" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Cuadrado:</label>
+            <input asp-for="Cuadrado" class="form-control" type="number" required placeholder="Ej. 200" />
+
+            <label>Disponibilidad:</label>
+            <select asp-for="Disponibilidad" class="form-control" required>
+                <option value="true">Disponible</option>
+                <option value="false">No Disponible</option>
+            </select>
+
+            <button type="submit">Consultar Salas</button>
+        </form>
+    </div>
+
+    <!-- Imagen de la sala -->
+    <div class="section2 slider-container">
+        <img src="/img/eventos/evento10.jpg" class="slider-img active" alt="Sala 1">
+        <img src="/img/eventos/evento6.jpg" class="slider-img" alt="Sala 2">
+        <img src="/img/eventos/evento22.jpg" class="slider-img" alt="Sala 3">
+        <img src="/img/eventos/evento24.jpg" class="slider-img" alt="Sala 4">
+        <img src="/img/eventos/evento14.jpg" class="slider-img" alt="Sala 5">
+        <img src="/img/eventos/evento5.jpg" class="slider-img" alt="Sala 5">
+        <img src="/img/eventos/evento23.jpg" class="slider-img" alt="Sala 5">
+    </div>
+
+</div>
+
+<div class="section1">
+    <a asp-action="Index"><button type="button">Volver a la lista</button></a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

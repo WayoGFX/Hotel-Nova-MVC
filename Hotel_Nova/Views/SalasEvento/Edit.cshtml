@@ -1,0 +1,79 @@
+﻿@model Hotel_Nova.Models.Sala
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Sala</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdSala" />
+            <div class="form-group">
+                <label asp-for="NombreSala" class="control-label"></label>
+                <input asp-for="NombreSala" class="form-control" />
+                <span asp-validation-for="NombreSala" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Espacio" class="control-label"></label>
+                <input asp-for="Espacio" class="form-control" />
+                <span asp-validation-for="Espacio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PrecioHora" class="control-label"></label>
+                <input asp-for="PrecioHora" class="form-control" />
+                <span asp-validation-for="PrecioHora" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Teatro" class="control-label"></label>
+                <input asp-for="Teatro" class="form-control" />
+                <span asp-validation-for="Teatro" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Recepcion" class="control-label"></label>
+                <input asp-for="Recepcion" class="form-control" />
+                <span asp-validation-for="Recepcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Banquete" class="control-label"></label>
+                <input asp-for="Banquete" class="form-control" />
+                <span asp-validation-for="Banquete" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SalonDeClases" class="control-label"></label>
+                <input asp-for="SalonDeClases" class="form-control" />
+                <span asp-validation-for="SalonDeClases" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FormaU" class="control-label"></label>
+                <input asp-for="FormaU" class="form-control" />
+                <span asp-validation-for="FormaU" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cuadrado" class="control-label"></label>
+                <input asp-for="Cuadrado" class="form-control" />
+                <span asp-validation-for="Cuadrado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Disponibilidad" class="control-label"></label>
+                <input asp-for="Disponibilidad" class="form-control" />
+                <span asp-validation-for="Disponibilidad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

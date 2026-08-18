@@ -1,0 +1,183 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var nombreEvento = ViewBag.NombreEvento as string ?? "";
+    var categoria = ViewBag.Categoria as string ?? "";
+    var configuracionSala = ViewBag.ConfiguracionSala as string ?? "";
+    var cantidadAsistentes = ViewBag.CantidadAsistentes?.ToString() ?? "";
+    var fechaInicio = ViewBag.FechaInicio as string ?? "";
+    var fechaFin = ViewBag.FechaFin as string ?? "";
+}
+
+
+
+<!-- Título principal (fuera del formulario) -->
+<div class="header-text">
+    <h2>Reserva De Eventos</h2>
+    <p class="subheading">Complete El Formulario</p>
+</div>
+
+<!-- Contenedor principal de formulario e imagen -->
+<div class="form-image-container">
+
+    <!-- Sección del formulario -->
+    <div class="section1">
+        <form asp-action="BuscarResultados">
+            <label>Nombre Del Evento:</label>
+            <input type="text" name="nombreEvento" value="@ViewBag.NombreEvento" required placeholder="Ej. Boda Diana & Paul" />
+
+            <label>Categoría:</label>
+            <select name="categoria" required>
+                <option value="1" selected="@(categoria == "1" ? "selected" : null)">Social</option>
+                <option value="2" selected="@(categoria == "2" ? "selected" : null)">Corporativo</option>
+            </select>
+
+            <label>Configuración De Sala:</label>
+            <select name="configuracionSala" required>
+                <option value="Teatro" selected="@(configuracionSala == "Teatro" ? "selected" : null)">Teatro</option>
+                <option value="Recepcion" selected="@(configuracionSala == "Recepcion" ? "selected" : null)">Recepción</option>
+                <option value="Banquete" selected="@(configuracionSala == "Banquete" ? "selected" : null)">Banquete</option>
+                <option value="SalonDeClases" selected="@(configuracionSala == "SalonDeClases" ? "selected" : null)">Salón de Clases</option>
+                <option value="FormaU" selected="@(configuracionSala == "FormaU" ? "selected" : null)">Forma U</option>
+                <option value="Cuadrado" selected="@(configuracionSala == "Cuadrado" ? "selected" : null)">Cuadrado</option>
+            </select>
+
+            <label>Cantidad Asistentes:</label>
+            <input type="number" name="cantidadAsistentes" value="@ViewBag.cantidadAsistentes" required min="1" placeholder="Ej. 200" />
+
+            <label>Fecha y Hora De Inicio:</label>
+            <input type="datetime-local" name="fechaInicio" value="@ViewBag.fechaInicio" required />
+
+            <label>Fecha y hora De Fin:</label>
+            <input type="datetime-local" name="fechaFin" value="@ViewBag.fechaFin" required />
+
+            <button type="submit">Consultar Salas</button>
+        </form>
+    </div>
+
+    <!-- Imagen de la sala -->
+    <div class="section2 slider-container">
+        <img src="/img/eventos/evento10.jpg" class="slider-img active" alt="Sala 1">
+        <img src="/img/eventos/evento6.jpg" class="slider-img" alt="Sala 2">
+        <img src="/img/eventos/evento22.jpg" class="slider-img" alt="Sala 3">
+        <img src="/img/eventos/evento24.jpg" class="slider-img" alt="Sala 4">
+        <img src="/img/eventos/evento14.jpg" class="slider-img" alt="Sala 5">
+        <img src="/img/eventos/evento5.jpg" class="slider-img" alt="Sala 5">
+        <img src="/img/eventos/evento23.jpg" class="slider-img" alt="Sala 5">
+    </div>
+
+
+</div>
+
+<!-- Muestra de salas -->
+@model List<SalaDisponible>
+
+
+<div class="room-selection">
+    <form asp-action="ConfirmarReserva" method="post" id="reservationForm">
+        <h2>Salas Disponibles</h2>
+        <p class="subheading">Seleccione Su Sala</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Selección</th>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Espacio</th>
+                    <th>Precio Por Hora</th>
+                    <th>Precio Total</th>
+                    <th>Capacidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var sala in Model)
+                    {
+                        <tr>
+                            <td>
+                                <input type="radio" name="idSala" value="@sala.IdSala" />
+                                <input type="hidden" name="precio" value="@sala.Precio" />
+                            </td>
+                            <td>@sala.IdSala</td>
+                            <td>@sala.NombreSala</td>
+                            <td>@sala.Espacio pies²</td>
+                            <td>$@sala.PrecioHora</td>
+                            <td class="precio">$@sala.Precio</td>
+                            <td>@sala.Capacidad</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">No Hay Salas Disponibles.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="action-buttons">
+            <button type="submit" id="confirmButton">Confirmar Reserva</button>
+            <a asp-area="" asp-controller="Salas" asp-action="Index">
+                <button type="button" class="cancelar">Cancelar</button>
+            </a>
+        </div>
+
+        <div class="form-footer-message">
+            Al Confirmar Se Inicia Su Proceso De Facturación
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // Evita el envío inmediato
+
+            // Verificar si se ha seleccionado una sala
+            const selectedSala = document.querySelector('input[name="idSala"]:checked');
+            if (!selectedSala) {
+                Swal.fire({
+                    icon: 'error',
+                    title: '¡Atención!',
+                    text: 'Debes seleccionar una sala antes de continuar.',
+                    confirmButtonText: 'Aceptar'
+                });
+                return; // Salir si no hay selección
+            }
+
+            // Confirmación antes de enviar el formulario
+            Swal.fire({
+                icon: 'warning',
+                title: '¡Atención!',
+                text: '¿Estás seguro que deseas confirmar la reserva?',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, Confirmar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si confirma, envía el formulario
+                    e.target.submit();
+                }
+                // Si cancela, no hace nada
+            });
+        });
+    </script>
+
+    <script>
+        const images = document.querySelectorAll('.slider-img');
+        let index = 0;
+
+        setInterval(() => {
+            images[index].classList.remove('active');
+            index = (index + 1) % images.length;
+            images[index].classList.add('active');
+        }, 4000); // cambia cada 3 segundos
+    </script>
+
+}
+

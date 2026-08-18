@@ -1,0 +1,43 @@
+## --- Visual Studio & IDEs ---
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosv
+*.suo
+*.userlibraries
+*.cache
+*.docstates
+
+## --- Compilación y Salida (Build Outputs) ---
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+## --- Archivos temporales y de Publish
+*.user
+*.userosv
+*.suo
+*.userlibraries
+*.cache
+*.docstates
+*.pubxml
+*.pubxml.user
+
+## Paquetes NuGet
+*.nupkg
+*.snupkg
+packages/
+
+##Sistema Operativo 
+.DS_Store
+Thumbs.db
+desktop.ini
+
+##  Configuración Local 
+appsettings.Development.json
+appsettings.Local.json

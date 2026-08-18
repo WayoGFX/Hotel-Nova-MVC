@@ -1,0 +1,554 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+
+    max-width: 100vw;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column; /* Alinea los elementos en una columna */
+    min-height: 100vh;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.7em 4em;
+    border-bottom: 1px solid #ddd;
+    background-color: white;
+}
+
+    .navbar a {
+        text-decoration: none;
+        color: black;
+    }
+
+        .navbar a:hover {
+            color: #aeaeae;
+        }
+
+.logo img {
+    height: 40px;
+    border-radius: 10%;
+}
+
+nav ul {
+    display: flex;
+    gap: 1em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+    nav li:hover {
+        border-bottom: 2px solid gray;
+    }
+
+nav .active {
+    border-bottom: 2px solid black;
+}
+
+li img {
+    width: 35px;
+    border-radius: 50%;
+}
+
+
+
+
+footer {
+    background: #111;
+    color: white;
+    padding: 1.7em 4em;
+}
+
+    footer a {
+        text-decoration: none;
+        color: #aeaeae;
+    }
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-msg p {
+    font-size: 0.9em;
+}
+
+.info-btn {
+    margin-top: 1em;
+    padding: 0.6em 1.7em;
+    background: olive;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+
+.footer-div {
+    display: inline-block;
+    padding-top: 10px;
+}
+
+.footer-social {
+    padding-top: 50px;
+}
+
+    .footer-social button {
+        margin-top: 1em;
+        padding: 0.6em 1.7em;
+        background: #111;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 4px;
+    }
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    margin-top: 2em;
+    border-top: 1px solid #444;
+    padding-top: 1em;
+    color: #aeaeae;
+}
+
+.header-text {
+    width: 100%;
+    padding: 3rem 3rem 1rem 3rem;
+    background-color: #f9f9f9;
+}
+
+    .header-text h2 {
+        font-size: 2.2em;
+        color: #334222;
+    }
+
+    .header-text .subheading {
+        color: #b0b0b0;
+        margin-top: 0.3rem;
+    }
+
+.form-image-container {
+    display: flex;
+    width: 100%;
+    max-width: 100vw;
+    height: 100%;
+    gap: 2rem;
+    padding: 1rem 3rem 3rem 3rem;
+    overflow: hidden;
+}
+
+.section1 {
+    width: 25%;
+    background: white;
+    padding: 2rem 4rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    margin-right: 50px;
+}
+
+    .section1 label {
+        display: block;
+        margin-top: 1rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #444;
+    }
+
+    .section1 input,
+    .section1 select {
+        width: 100%;
+        padding: 0.6rem;
+        margin-top: 0.3rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 0.95rem;
+    }
+
+    .section1 button {
+        margin-top: 2rem;
+        width: 100%;
+        padding: 0.8rem;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .section1 button:hover {
+            background-color: #222;
+        }
+
+.section2 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .section2 img {
+        width: 100%;
+        height: auto;
+        max-height: 650px;
+        border-radius: 16px;
+        object-fit: cover;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-height: 650px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.slider-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    z-index: 0;
+    border-radius: 16px;
+}
+
+    .slider-img.active {
+        opacity: 1;
+        z-index: 1;
+    }
+
+
+.room-selection {
+    padding: 3rem;
+    background-color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+    .room-selection h2 {
+        font-size: 2.2em;
+        color: #334222;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    .room-selection .subheading {
+        color: #b0b0b0;
+        margin-bottom: 2rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .room-selection table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        background: white;
+    }
+
+    .room-selection th,
+    .room-selection td {
+        padding: 1rem;
+        text-align: center;
+        font-size: 0.95rem;
+    }
+
+    .room-selection td {
+        font-style: italic;
+    }
+
+        .room-selection th {
+            background-color: #f4f4f4;
+            color: #555;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+    .room-selection tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+
+    .room-selection tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .room-selection input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #556b2f;
+        cursor: pointer;
+    }
+
+    .room-selection .precio {
+        color: #89914b;
+        font-weight: bold;
+    }
+
+    .room-selection .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+tbody tr:has(input[type="radio"]:checked) {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.room-selection button {
+    padding: 0.8rem 2rem;
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+    .room-selection button[type="submit"] {
+        background-color: black;
+        color: white;
+    }
+
+    .room-selection button.cancelar {
+        background-color: #89914b;
+        color: white;
+    }
+
+    .room-selection button:hover {
+        opacity: 0.9;
+    }
+
+.room-selection .form-footer-message {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 1rem;
+}
+
+.confirmation-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    text-align: center;
+    padding: 13.5rem;
+    background-color: whitesmoke;
+}
+
+    .confirmation-container h1 {
+        font-size: 2.5rem;
+        color: #334222;
+        margin-bottom: 1rem;
+    }
+
+    .confirmation-container p {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 2rem;
+    }
+
+    .confirmation-container a {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background-color: #89914b;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: background 0.3s ease;
+    }
+
+        .confirmation-container a:hover {
+            background-color: #6d7a3d;
+        }
+
+.chkEliminar {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* HERO ------ index*/
+.ini-hero {
+    width: 100%;
+    margin-top: 1%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.ini-hero-slider {
+    position: relative;
+    width: 94.5vw;
+    overflow: hidden;
+    border-radius: 20px;
+    height: 700px;
+}
+
+.ini-hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+    border-radius: 20px;
+}
+
+    .ini-hero-image.active {
+        opacity: 1;
+        z-index: 1;
+    }
+
+
+.ini-hero-text {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-shadow: 2px 2px 12px #334222; /* sombra negra amplia */
+    z-index:2;
+}
+
+
+/* Bienvenida */
+.ini-bienvenida {
+    text-align: center;
+    margin: 4rem 1rem 2rem;
+}
+
+.ini-bienvenida-titulo {
+    font-size: 2.5rem;
+    color: #71732a;
+    margin-bottom: 1rem;
+}
+
+.ini-bienvenida-texto {
+    font-size: 1rem;
+    color: #555;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Bloques de imágenes */
+.seccionnova {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.ini-bloque {
+    text-align: center;
+    margin: 2rem;
+    max-width: 100%;
+    padding: 0 1rem;
+}
+
+    .ini-bloque .ini-btn-negro {
+        margin: 2rem 4rem;
+        display: inline-block;
+    }
+
+.ini-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.ini-galeria-img {
+    width: 300px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+    .ini-galeria-img:hover {
+        transform: scale(1.02);
+    }
+
+/* Botón reutilizable */
+.ini-btn-negro {
+    background-color: black;
+    color: white;
+    padding: 0.75rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+    .ini-btn-negro:hover {
+        background-color: #333;
+    }
+
+/* botones xd */
+.btn-success {
+    background-color: #d4edda; /* Verde pálido */
+    color: #155724;
+}
+
+.btn-info {
+    background-color: #d1ecf1; /* Azul pálido */
+    color: #0c5460;
+}
+
+.btn-danger {
+    background-color: #f8d7da; /* Rojo pálido */
+    color: #721c24;
+}
+
+.btn {
+    padding: 5px 10px;
+    margin-right: 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}

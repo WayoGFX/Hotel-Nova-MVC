@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Hotel_Nova.Models.Sala>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="room-selection action-buttons">
+    <h2>Salas Disponibles</h2>
+    <p class="subheading">Todas Las Salas Registradas Aparecerán Aquí</p>
+    <a asp-action="Create"><button type="button">Crear nueva sala</button></a><br /><br />
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Espacio</th>
+                <th>Precio Por Hora</th>
+                <th>Teatro</th>
+                <th>Recepción</th>
+                <th>Banquete</th>
+                <th>Salón De Clases</th>
+                <th>Forma U</th>
+                <th>Cuadrado</th>
+                <th>Disponibilidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.NombreSala)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Espacio)</td>
+                    <td>@Html.DisplayFor(modelItem => item.PrecioHora)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Teatro)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Recepcion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Banquete)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SalonDeClases)</td>
+                    <td>@Html.DisplayFor(modelItem => item.FormaU)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Cuadrado)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Disponibilidad)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.IdSala"><button class="btn btn-success"  type="button">Editar</button></a>
+                        <a asp-action="Details" asp-route-id="@item.IdSala"><button class="btn btn-info" type="button">Detalles</button></a>
+                        <a asp-action="Delete" asp-route-id="@item.IdSala"><button class="btn btn-danger" type="button">Eliminar</button></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
